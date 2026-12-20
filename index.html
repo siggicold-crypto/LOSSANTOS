@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Los Santos — Open World 3D</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Loading Overlay -->
+  <div id="loading-screen">
+    <h1>LOS SANTOS</h1>
+    <p>Initializing Downtown City &amp; WebGL Renderer...</p>
+    <div class="loader-bar"><div id="loader-fill"></div></div>
+  </div>
+
+  <!-- Top Left: Mission Tracker -->
+  <div id="mission-hud" class="hud-panel">
+    <div class="hud-label">CURRENT OBJECTIVE</div>
+    <div id="mission-title">Free Roam</div>
+    <div id="mission-desc">Drive to the glowing yellow beacon to start a mission.</div>
+    <div id="mission-dist"></div>
+  </div>
+
+  <!-- Top Right: Cash, Time & Controls Toggle -->
+  <div id="top-right-hud">
+    <div id="cash-display" class="hud-panel">$1,250</div>
+    <div id="time-controls" class="hud-panel">
+      <button id="btn-day" class="active">DAY</button>
+      <button id="btn-sunset">SUNSET</button>
+      <button id="btn-night">NIGHT</button>
+    </div>
+    <div id="gamepad-status" class="hud-panel">No Controller</div>
+  </div>
+
+  <!-- Bottom Left: GTA-Style Minimap Radar -->
+  <div id="minimap-container">
+    <canvas id="minimap" width="180" height="180"></canvas>
+    <div id="minimap-north">N</div>
+    <div id="health-bar-wrap">
+      <div id="health-bar"></div>
+      <div id="armor-bar"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Right: Speedometer & Action Prompt -->
+  <div id="bottom-right-hud">
+    <div id="action-prompt" class="hidden">Press <span>F</span> / <span>Y</span> to Enter Vehicle</div>
+    <div id="vehicle-hud" class="hud-panel hidden">
+      <div class="speed-row">
+        <span id="speed-value">0</span>
+        <span class="speed-unit">MPH</span>
+      </div>
+      <div class="nitro-label">NITRO [SHIFT / A]</div>
+      <div class="nitro-track"><div id="nitro-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Controls Help Modal -->
+  <div id="controls-bar">
+    <b>WASD / L-Stick:</b> Move/Steer &nbsp;|&nbsp;
+    <b>Mouse / R-Stick:</b> Camera &nbsp;|&nbsp;
+    <b>F / Y:</b> Enter/Exit Car &nbsp;|&nbsp;
+    <b>Shift / A:</b> Sprint/Nitro &nbsp;|&nbsp;
+    <b>Space / X:</b> Jump/Handbrake &nbsp;|&nbsp;
+    <b>H / L3:</b> Horn
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
