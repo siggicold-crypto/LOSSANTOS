@@ -1,0 +1,331 @@
+:root {
+  --bg-panel: rgba(12, 16, 22, 0.72);
+  --accent-gold: #f5b942;
+  --accent-blue: #3aa0ff;
+  --accent-green: #42d674;
+  --accent-red: #ff4757;
+  --text-light: #f1f5f9;
+  --font-main: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0d12;
+  font-family: var(--font-main);
+  color: var(--text-light);
+}
+
+#game-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Loading Screen */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #1b2433 0%, #090c11 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: opacity 0.6s ease;
+}
+
+#loading-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#loading-screen h1 {
+  font-size: 4rem;
+  letter-spacing: 0.28rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 4px 28px rgba(245, 185, 66, 0.45);
+}
+
+#loading-screen p {
+  margin-top: 8px;
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+.loader-bar {
+  width: 280px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 22px;
+}
+
+#loader-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-blue));
+  animation: loadPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes loadPulse {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Shared HUD Panels */
+.hud-panel {
+  background: var(--bg-panel);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Mission HUD (Top Left) */
+#mission-hud {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  max-width: 290px;
+  border-left: 4px solid var(--accent-gold);
+}
+
+.hud-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.12rem;
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+#mission-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+#mission-desc {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+#mission-dist {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+}
+
+/* Top Right HUD */
+#top-right-hud {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+#cash-display {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent-green);
+  letter-spacing: 0.04rem;
+}
+
+#time-controls {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+}
+
+#time-controls button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #cbd5e1;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#time-controls button:hover,
+#time-controls button.active {
+  background: var(--accent-gold);
+  color: #0f172a;
+  border-color: var(--accent-gold);
+}
+
+#gamepad-status {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  padding: 5px 10px;
+}
+
+#gamepad-status.connected {
+  color: var(--accent-green);
+  border-color: rgba(66, 214, 116, 0.45);
+}
+
+/* Minimap (Bottom Left) */
+#minimap-container {
+  position: fixed;
+  bottom: 42px;
+  left: 18px;
+  width: 186px;
+  background: var(--bg-panel);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 2px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+#minimap {
+  display: block;
+  width: 180px;
+  height: 180px;
+  border-radius: 5px;
+}
+
+#minimap-north {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+#health-bar-wrap {
+  display: flex;
+  gap: 3px;
+  margin-top: 4px;
+  height: 7px;
+}
+
+#health-bar {
+  flex: 1;
+  background: var(--accent-green);
+  border-radius: 2px;
+}
+
+#armor-bar {
+  flex: 1;
+  background: var(--accent-blue);
+  border-radius: 2px;
+}
+
+/* Bottom Right HUD */
+#bottom-right-hud {
+  position: fixed;
+  bottom: 42px;
+  right: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+#action-prompt {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+#action-prompt span {
+  display: inline-block;
+  background: #fff;
+  color: #000;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.8rem;
+}
+
+#vehicle-hud {
+  min-width: 170px;
+  text-align: right;
+}
+
+.speed-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 6px;
+}
+
+#speed-value {
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.speed-unit {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.nitro-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.08rem;
+  color: #94a3b8;
+  margin-top: 6px;
+}
+
+.nitro-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 3px;
+}
+
+#nitro-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+  transition: width 0.08s linear;
+}
+
+/* Controls Footer */
+#controls-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.65);
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 7px 12px;
+  backdrop-filter: blur(4px);
+}
